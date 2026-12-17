@@ -1,0 +1,573 @@
+/* ============================================================
+   PREMIUM MOTION — loaded after styles.css & closing.css
+   Slow, soft, light-led motion: things fade up through a gentle
+   blur, gold catches the light, lamps flicker, petals tumble.
+   ============================================================ */
+:root {
+  --silk: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* ---------- Srinivasa Kalyanam banner: a slow fade into focus ---------- */
+.banner {
+  perspective: none;
+}
+.banner-frame {
+  position: relative;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.banner-frame::before {
+  /* warm temple-lamp glow that blooms behind the picture */
+  content: '';
+  position: absolute;
+  inset: -22px -16px;
+  z-index: -1;
+  border-radius: 30px;
+  background: radial-gradient(ellipse at 50% 45%, rgba(243, 196, 104, 0.7), rgba(226, 160, 70, 0.25) 55%, transparent 72%);
+  filter: blur(14px);
+  opacity: 0;
+}
+.banner-art {
+  transform-origin: 50% 50%;
+  opacity: 0;
+}
+.page.is-revealed .banner-art {
+  animation: banner-fade 2.8s var(--silk) 0.35s both;
+}
+.page.is-revealed .banner-frame::before {
+  animation: glow-in 2.4s ease 1s forwards, glow-breathe 6s ease-in-out 3.4s infinite alternate;
+}
+.page.is-revealed .banner-text {
+  animation: soft-rise 1.6s var(--silk) 0.15s both;
+}
+@keyframes banner-fade {
+  0% {
+    opacity: 0;
+    transform: scale(1.04);
+    filter: blur(12px) brightness(1.3) saturate(0.7);
+  }
+  55% {
+    opacity: 1;
+    filter: blur(0) brightness(1.08) saturate(1);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+@keyframes glow-in {
+  to { opacity: 0.85; }
+}
+@keyframes glow-breathe {
+  from { opacity: 0.85; }
+  to { opacity: 0.45; }
+}
+
+/* a ray of light that glides across the gold every few seconds */
+.banner-sheen {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  pointer-events: none;
+}
+.banner-sheen::after {
+  content: '';
+  position: absolute;
+  top: -10%;
+  bottom: -10%;
+  left: -60%;
+  width: 38%;
+  background: linear-gradient(100deg, transparent, rgba(255, 238, 196, 0.42) 50%, transparent);
+  transform: skewX(-18deg);
+  mix-blend-mode: screen;
+  opacity: 0;
+}
+.page.is-revealed .banner-sheen::after {
+  animation: sheen 9s ease-in-out 3.2s infinite;
+}
+@keyframes sheen {
+  0% { left: -60%; opacity: 0; }
+  4% { opacity: 1; }
+  22% { left: 130%; opacity: 1; }
+  23%, 100% { left: 130%; opacity: 0; }
+}
+
+/* ---------- Rose petal shower ---------- */
+.petals {
+  perspective: 700px;
+}
+.petal-fall {
+  position: absolute;
+  top: 0;
+  display: block;
+  opacity: 0;
+  will-change: transform, opacity;
+  animation-name: petal-fall;
+  animation-timing-function: cubic-bezier(0.32, 0.06, 0.62, 0.96);
+  animation-fill-mode: both;
+}
+.petal-sway {
+  display: block;
+  animation: petal-sway ease-in-out infinite alternate;
+}
+.petal-spin {
+  display: block;
+  transform-style: preserve-3d;
+  animation: petal-spin linear infinite;
+}
+.petal-spin svg {
+  display: block;
+  overflow: visible;
+}
+.petal-fall.near svg {
+  filter: drop-shadow(0 4px 3px rgba(70, 10, 22, 0.28)) blur(0.4px);
+}
+.petal-fall.mid svg {
+  filter: drop-shadow(0 2px 2px rgba(70, 10, 22, 0.22));
+}
+.petal-fall.far svg {
+  opacity: 0.72;
+}
+@keyframes petal-fall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -6vh, 0);
+  }
+  4% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--drift, 30px), 108vh, 0);
+  }
+}
+@keyframes petal-sway {
+  from { transform: translateX(calc(var(--sway) * -1)) rotate(-14deg); }
+  to { transform: translateX(var(--sway)) rotate(14deg); }
+}
+@keyframes petal-spin {
+  from { transform: rotate(var(--start)) rotate3d(var(--ax), var(--ay), 0.25, 0deg); }
+  to { transform: rotate(var(--start)) rotate3d(var(--ax), var(--ay), 0.25, 360deg); }
+}
+
+/* ---------- Sections drift up out of a soft focus ---------- */
+.section.reveal {
+  transform: translateY(36px);
+  filter: blur(5px);
+  transition: opacity 1.3s var(--silk), transform 1.4s var(--silk), filter 1.2s ease;
+}
+.section.reveal.in-view {
+  filter: none;
+}
+.step-reveal.reveal {
+  transition: opacity 1.1s var(--silk), transform 1.2s var(--silk);
+}
+
+/* headings arrive one line at a time, and the gold rule draws itself from the centre */
+.section.reveal .section-title > * {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 1s var(--silk), transform 1s var(--silk);
+}
+.section.reveal.in-view .section-title > * {
+  opacity: 1;
+  transform: none;
+}
+.section.reveal.in-view .section-title > :nth-child(2) {
+  transition-delay: 0.18s;
+}
+.section.reveal .section-title .divider {
+  clip-path: inset(0 50% 0 50%);
+  transition: clip-path 1.6s var(--silk) 0.35s, opacity 0.6s ease 0.35s;
+}
+.section.reveal.in-view .section-title .divider {
+  clip-path: inset(0 0 0 0);
+}
+
+/* cards in a grid follow each other in */
+.section.reveal .ritual,
+.section.reveal .count-cell,
+.section.reveal .rx-facts > div {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.9s var(--silk), transform 1s var(--silk);
+}
+.section.reveal.in-view .ritual,
+.section.reveal.in-view .count-cell,
+.section.reveal.in-view .rx-facts > div {
+  opacity: 1;
+  transform: none;
+}
+.section.reveal.in-view :is(.ritual, .count-cell, .rx-facts > div):nth-child(2) { transition-delay: 0.12s; }
+.section.reveal.in-view :is(.ritual, .count-cell, .rx-facts > div):nth-child(3) { transition-delay: 0.24s; }
+.section.reveal.in-view :is(.ritual, .count-cell, .rx-facts > div):nth-child(4) { transition-delay: 0.36s; }
+.section.reveal.in-view .ritual:nth-child(5) { transition-delay: 0.48s; }
+.section.reveal.in-view .ritual:nth-child(6) { transition-delay: 0.6s; }
+
+/* ---------- Hero: the picture breathes, the words arrive in turn ---------- */
+.hero-copy {
+  animation: none;
+}
+.hero.reveal .hero-copy > * {
+  opacity: 0;
+}
+.hero.in-view .hero-copy > * {
+  animation: soft-rise 1.5s var(--silk) both;
+}
+.hero.in-view .hero-copy > :nth-child(2) { animation-delay: 0.2s; }
+.hero.in-view .hero-copy > :nth-child(3) { animation-delay: 0.45s; }
+.hero.in-view .hero-copy > :nth-child(4) { animation-delay: 0.6s; }
+.hero.in-view .hero-copy > :nth-child(5) { animation-delay: 0.75s; }
+@media (max-width: 899px) {
+  .hero {
+    overflow: hidden;
+  }
+}
+@keyframes ken-burns {
+  from { transform: scale(1); }
+  to { transform: scale(1.07) translateY(-1%); }
+}
+@keyframes soft-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+/* ---------- Gold that catches the light ---------- */
+.mantram .kalasam {
+  animation: kalasam-glow 5s ease-in-out infinite alternate;
+}
+@keyframes kalasam-glow {
+  from { filter: drop-shadow(0 0 0 rgba(242, 190, 90, 0)); }
+  to { filter: drop-shadow(0 0 14px rgba(242, 190, 90, 0.65)); }
+}
+
+/* Sita & Rama float gently above the kolam, which turns slowly like a living rangoli */
+.page.is-revealed .save-date.in-view .std-couple {
+  animation: soft-rise 1.6s var(--silk) 0.3s both, float 7s ease-in-out 2s infinite alternate;
+}
+@keyframes float {
+  from { transform: translateY(0); }
+  to { transform: translateY(-6px); }
+}
+.std-kolam {
+  animation: kolam-turn 140s linear infinite;
+}
+@keyframes kolam-turn {
+  from { transform: translate(-50%, 40%) rotateX(68deg) rotateZ(0); }
+  to { transform: translate(-50%, 40%) rotateX(68deg) rotateZ(360deg); }
+}
+
+/* ---------- Buttons: lift and a gold glow ---------- */
+.pill,
+.btn {
+  transition: transform 0.35s var(--silk), box-shadow 0.35s var(--silk), background 0.25s, color 0.25s;
+}
+@media (hover: hover) {
+  .pill:hover,
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(123, 24, 48, 0.22), 0 0 0 1px var(--gold);
+  }
+}
+.pill {
+  background: rgba(255, 251, 242, 0.6);
+}
+.pill.solid {
+  background: linear-gradient(180deg, #8e2440, var(--wine) 55%, var(--wine-d));
+}
+.pill.solid:hover {
+  color: #fff;
+}
+
+/* ============================================================
+   RECEPTION
+   ============================================================ */
+.rx-layout {
+  display: grid;
+  gap: 26px;
+  align-items: center;
+}
+@media (min-width: 900px) {
+  .rx-layout {
+    grid-template-columns: 1.15fr 1fr;
+    gap: 44px;
+  }
+}
+.rx-frame {
+  position: relative;
+  width: min(100%, 520px);
+  margin: 0 auto;
+  padding: 7px;
+  border-radius: 999px 999px 14px 14px / 210px 210px 14px 14px;
+  background: linear-gradient(160deg, #f6dfa2, #b8903f 40%, #f1d48d 60%, #8c6420);
+  box-shadow: 0 0 0 1px #6e4a12, 0 0 0 6px var(--paper), 0 0 0 7px rgba(184, 144, 63, 0.6), 0 26px 50px rgba(70, 12, 24, 0.35);
+}
+.rx-frame::after {
+  /* candle-light glow spilling out of the frame */
+  content: '';
+  position: absolute;
+  inset: 12% -8% -6%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(242, 176, 80, 0.45), transparent 70%);
+  filter: blur(18px);
+  animation: glow-breathe 4.5s ease-in-out infinite alternate;
+}
+.rx-scene,
+.rx-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 999px 999px 10px 10px / 200px 200px 10px 10px;
+}
+.rx-image {
+  aspect-ratio: 5 / 4;
+  object-fit: cover;
+}
+
+.rx-facts {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  text-align: left;
+}
+.rx-facts > div {
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  background: var(--card);
+  border: 1px solid var(--line);
+  box-shadow: 0 6px 18px rgba(90, 60, 20, 0.07);
+}
+.rx-facts dt {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--caps);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+}
+html.is-te .rx-facts dt {
+  font-family: var(--telugu);
+  font-size: 0.9rem;
+  letter-spacing: 0;
+}
+.rx-facts dt svg {
+  width: 16px;
+  height: 16px;
+  color: var(--wine);
+}
+.rx-facts dd {
+  margin: 4px 0 0;
+  font-size: 1.18rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ink);
+}
+.rx-facts dd small {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+.rx-facts dd strong {
+  display: block;
+  color: var(--wine);
+}
+.rx-facts address {
+  font-style: normal;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+.rx-facts address span {
+  display: block;
+}
+.rx-rsvp {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 16px;
+  font-weight: 700;
+  font-style: italic;
+  color: var(--wine);
+  text-underline-offset: 4px;
+}
+@media (min-width: 900px) {
+  .rx-details {
+    text-align: left;
+  }
+}
+
+/* --- the animated stage --- */
+.rx-scene * {
+  transform-box: fill-box;
+}
+.rx-bokeh {
+  opacity: 0.2;
+  animation: rx-twinkle 5s ease-in-out infinite;
+}
+.rx-bulb {
+  animation: rx-bulb 2.6s ease-in-out infinite;
+}
+.rx-halo {
+  transform-origin: center;
+  animation: rx-breathe 5s ease-in-out infinite alternate;
+}
+.rx-spark {
+  transform-origin: center;
+  opacity: 0;
+  animation: rx-spark 3.4s ease-in-out infinite;
+}
+.rx-leaf {
+  transform-origin: 50% 0;
+  animation: rx-leaf 3.8s ease-in-out infinite alternate;
+}
+.rx-string {
+  transform-origin: 50% 0;
+  animation: rx-sway 5.5s ease-in-out infinite alternate;
+}
+.rx-bell {
+  transform-origin: 50% 0;
+  animation: rx-bell 3.4s ease-in-out infinite;
+}
+.rx-flame {
+  transform-origin: 50% 100%;
+  animation: rx-flame 0.9s ease-in-out infinite alternate;
+}
+.rx-lampglow {
+  transform-origin: center;
+  animation: rx-lampglow 1.8s ease-in-out infinite alternate;
+}
+.rx-exchange {
+  transform-origin: 50% 0;
+  animation: rx-sway 3.2s ease-in-out infinite alternate;
+}
+.rx-petal {
+  transform-origin: center;
+  opacity: 0;
+  animation: rx-fall linear infinite;
+}
+@keyframes rx-twinkle {
+  0%, 100% { opacity: 0.1; }
+  50% { opacity: 0.45; }
+}
+@keyframes rx-bulb {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+@keyframes rx-breathe {
+  from { transform: scale(0.96); opacity: 0.85; }
+  to { transform: scale(1.05); opacity: 1; }
+}
+@keyframes rx-spark {
+  0%, 100% { opacity: 0; transform: scale(0.3) rotate(0); }
+  50% { opacity: 1; transform: scale(1.1) rotate(45deg); }
+}
+@keyframes rx-leaf {
+  from { transform: rotate(-6deg); }
+  to { transform: rotate(6deg); }
+}
+@keyframes rx-sway {
+  from { transform: rotate(-2.5deg); }
+  to { transform: rotate(2.5deg); }
+}
+@keyframes rx-bell {
+  0%, 100% { transform: rotate(-9deg); }
+  50% { transform: rotate(9deg); }
+}
+@keyframes rx-flame {
+  0% { transform: scale(1, 1) skewX(0); }
+  40% { transform: scale(0.92, 1.12) skewX(4deg); }
+  100% { transform: scale(1.04, 0.94) skewX(-3deg); }
+}
+@keyframes rx-lampglow {
+  from { opacity: 0.7; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1.06); }
+}
+@keyframes rx-fall {
+  0% { opacity: 0; transform: translate(0, 0) rotate(0); }
+  8% { opacity: 0.95; }
+  85% { opacity: 0.85; }
+  100% { opacity: 0; transform: translate(26px, 330px) rotate(300deg); }
+}
+
+/* ---------- RSVP: two events ---------- */
+.field.nested {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(184, 144, 63, 0.07);
+  border: 1px dashed rgba(184, 144, 63, 0.5);
+  animation: soft-rise 0.7s var(--silk) both;
+}
+.rsvp-form fieldset.field + fieldset.field {
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.field-hint {
+  margin: -2px 0 4px;
+  font-size: 0.95rem;
+  font-style: italic;
+  color: var(--muted);
+}
+.success-cal {
+  margin-top: 14px;
+}
+
+/* ---------- Motion & print safety ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .banner-art,
+  .hero.reveal .hero-copy > * {
+    opacity: 1;
+  }
+  .section.reveal {
+    filter: none;
+  }
+}
+@media print {
+  .banner-art,
+  .hero .hero-copy > *,
+  .section.reveal .section-title > *,
+  .section.reveal :is(.ritual, .count-cell, .rx-facts > div) {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    animation: none !important;
+  }
+  .section.reveal .section-title .divider {
+    clip-path: none;
+  }
+  .banner-sheen,
+  .banner-frame::before {
+    display: none;
+  }
+  .rx-frame::after {
+    display: none;
+  }
+}
+
+/* the kolam on the thank-you card is decoration only: taps pass through to the buttons */
+.success-kolam {
+  pointer-events: none;
+}
+.rsvp-success .success-cal,
+.rsvp-success .success-links {
+  position: relative;
+  z-index: 1;
+}

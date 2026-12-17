@@ -1,0 +1,663 @@
+/* ============================================================
+   Typography (loaded last)
+   English — Great Vibes (script) for names & section titles,
+             Playfair Display (bold serif) for key details,
+             Montserrat (modern sans) for reading text & labels.
+   Telugu  — Noto Serif Telugu, heavier and darker for crisp letters.
+   ============================================================ */
+:root {
+  --script: 'Great Vibes', 'Noto Serif Telugu', cursive;
+  --display: 'Playfair Display', 'Noto Serif Telugu', Georgia, serif;
+  --sans: 'Montserrat', 'Noto Serif Telugu', 'Helvetica Neue', Arial, sans-serif;
+  /* every rule that used the old fonts now picks these up */
+  --serif: var(--sans);
+  --caps: var(--sans);
+  --ink: #24130f;
+}
+
+body {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.7;
+  text-rendering: optimizeLegibility;
+}
+
+/* ---------- Script: names and section titles ---------- */
+.section-title h2,
+.hero-names,
+.std-names,
+.patrika-en .p-title,
+.gifts-title,
+.closing-lines,
+.saptapadi .section-title h2 {
+  font-family: var(--script);
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.section-title h2 {
+  font-size: clamp(2.5rem, 9vw, 3.2rem);
+  line-height: 1.15;
+}
+.hero-names {
+  font-size: clamp(2.7rem, 11vw, 3.8rem);
+  line-height: 1.05;
+}
+.hero-names i,
+.std-names i {
+  font-family: var(--script);
+  font-style: normal;
+}
+.std-names {
+  font-size: clamp(2.6rem, 10vw, 3.6rem);
+  font-weight: 400;
+}
+.patrika-en .p-title {
+  font-size: 2.4rem;
+}
+
+/* ---------- Bold serif: the details people look for ---------- */
+.patrika .p-name,
+.place-name,
+.std-date,
+.hero-date,
+.count-num,
+.contact-name,
+.closing-from b,
+.p-strong {
+  font-family: var(--display);
+  font-weight: 700;
+}
+.place-name {
+  font-size: 1.4rem;
+}
+.std-date {
+  font-size: 1.05rem;
+  letter-spacing: 0.04em;
+}
+.std-tagline {
+  font-family: var(--display);
+  font-style: italic;
+  font-weight: 500;
+}
+
+/* ---------- Modern sans: labels ---------- */
+.eyebrow,
+.place-event,
+.count-label,
+.pill,
+.field-label {
+  font-family: var(--sans);
+  font-weight: 600;
+}
+.patrika-en {
+  font-size: 1rem;
+  line-height: 1.85;
+}
+
+/* ============================================================
+   Contact
+   ============================================================ */
+.contact {
+  text-align: center;
+}
+.contact-lead {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--wine);
+}
+.contact-list {
+  display: grid;
+  gap: 12px;
+  max-width: 440px;
+  margin: 16px auto 0;
+}
+.contact-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px 14px 20px;
+  text-align: left;
+  background: rgba(255, 253, 247, 0.92);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(90, 15, 34, 0.06);
+}
+.contact-name {
+  font-size: 1.2rem;
+  color: var(--wine);
+}
+.contact-phone {
+  font-size: 0.98rem;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+}
+.contact-call {
+  flex: none;
+}
+
+/* ============================================================
+   Gifts
+   ============================================================ */
+.gifts {
+  text-align: center;
+  padding-left: 18px;
+  padding-right: 18px;
+}
+.gifts-eyebrow {
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+}
+.gift-icon {
+  width: 46px;
+  height: 46px;
+  margin: 14px auto 0;
+  color: var(--gold);
+}
+.gifts-title {
+  margin-top: 4px;
+  font-size: clamp(2.8rem, 10vw, 3.4rem);
+  line-height: 1.1;
+  color: var(--wine);
+}
+.gifts-text {
+  max-width: 440px;
+  margin: 10px auto 0;
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+.gifts-btn {
+  margin-top: 22px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.gifts-email {
+  margin-top: 20px;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+.gifts-email a {
+  display: block;
+  margin-top: 2px;
+  font-weight: 700;
+  color: var(--wine);
+  word-break: break-all;
+}
+
+/* ============================================================
+   Venues on the temple painting
+   ============================================================ */
+.venue.venue-bg {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  margin-left: -22px;
+  margin-right: -22px;
+  padding: 34px 22px 48px;
+  overflow: hidden;
+}
+/* the temple painting fills the top of the section and fades into the page */
+.venue.venue-bg::before {
+  content: '';
+  position: absolute;
+  top: 72px;
+  left: 50%;
+  right: auto;
+  bottom: auto;
+  display: block;
+  width: min(100%, 660px);
+  height: min(104cqw, 690px);
+  transform: translateX(-50%);
+  z-index: -1;
+  background: var(--venue-bg) center 40% / 114% auto no-repeat;
+  -webkit-mask-image: radial-gradient(ellipse 54% 56% at 50% 46%, #000 58%, transparent 100%);
+  mask-image: radial-gradient(ellipse 54% 56% at 50% 46%, #000 58%, transparent 100%);
+}
+.venue.venue-bg .section-title .eyebrow,
+.venue.venue-bg .section-title .divider {
+  filter: drop-shadow(0 0 6px rgba(255, 250, 238, 0.9));
+}
+.venue.venue-bg .places {
+  margin-top: min(60cqw, 360px);
+}
+.venue.venue-bg .section-title h2 {
+  color: var(--wine-d);
+  text-shadow: 0 0 14px rgba(255, 250, 238, 0.95), 0 0 4px rgba(255, 250, 238, 0.95);
+}
+.venue.venue-bg .place {
+  background: rgba(255, 252, 244, 0.9);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  box-shadow: 0 10px 30px rgba(60, 25, 10, 0.18);
+}
+.place-extra {
+  margin-top: 2px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--sage);
+}
+
+/* ============================================================
+   Closing signature
+   ============================================================ */
+.closing-lines {
+  font-size: clamp(2rem, 8vw, 2.6rem);
+  line-height: 1.25;
+  color: var(--wine);
+}
+.closing-from {
+  margin-top: 14px;
+}
+.closing-from span {
+  display: block;
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--muted);
+}
+.closing-from b {
+  display: block;
+  margin-top: 2px;
+  font-size: 1.15rem;
+  color: var(--wine-d);
+}
+
+/* ============================================================
+   Telugu — crisper, darker, a little larger
+   ============================================================ */
+html.is-te body {
+  font-family: var(--telugu);
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.9;
+  color: #1f0f0c;
+}
+html.is-te .patrika,
+html.is-te .patrika * {
+  font-weight: 500;
+  color: #1f0f0c;
+}
+html.is-te .patrika .p-name,
+html.is-te .p-strong,
+html.is-te .p-panchangam span:first-child {
+  font-weight: 700;
+  color: var(--wine-d);
+}
+html.is-te .section-title h2,
+html.is-te .hero-names,
+html.is-te .std-names,
+html.is-te .gifts-title,
+html.is-te .closing-lines,
+html.is-te .place-name,
+html.is-te .contact-name,
+html.is-te .closing-from b {
+  font-family: var(--te-display);
+  font-weight: 700;
+}
+html.is-te .section-title h2 {
+  font-size: 1.6rem;
+  line-height: 1.6;
+}
+html.is-te .hero-names,
+html.is-te .std-names {
+  font-size: clamp(1.55rem, 6.4vw, 2.1rem);
+  line-height: 1.55;
+}
+html.is-te .gifts-title {
+  font-size: 1.8rem;
+  line-height: 1.6;
+}
+html.is-te .closing-lines {
+  font-size: 1.3rem;
+  line-height: 1.7;
+}
+html.is-te .gifts-eyebrow,
+html.is-te .gifts-btn {
+  letter-spacing: 0.04em;
+  font-family: var(--te-display);
+}
+html.is-te .std-tagline,
+html.is-te .contact-lead,
+html.is-te .closing-from span {
+  font-family: var(--te-display);
+  font-style: normal;
+  font-weight: 600;
+}
+
+/* keep the calendar buttons clear of the two kalasams in the corners */
+.save-date {
+  padding-bottom: 96px;
+}
+@media (min-width: 700px) {
+  .save-date {
+    padding-bottom: 130px;
+  }
+}
+
+/* the phone hint must not stretch the Family box beside it */
+.field-row {
+  align-items: start;
+}
+
+/* opening shloka and blessing line: elegant serif italic */
+.mantram .shloka {
+  font-family: var(--display);
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+html.is-te .mantram .shloka,
+html.is-te .closing-blessing {
+  font-family: var(--te-display);
+  font-style: normal;
+  font-weight: 600;
+}
+
+/* Lord Ganesha above the shlokas */
+.mantram .kalasam.ganesha {
+  width: min(170px, 44%);
+  height: auto;
+  margin: 0 auto;
+}
+@media (min-width: 700px) {
+  .mantram .kalasam.ganesha {
+    width: 200px;
+  }
+}
+
+/* ============================================================
+   Srirasthu · Subhamasthu · Avighnamasthu — left, centre, right
+   ============================================================ */
+.banner-text {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  width: min(100%, 900px);
+  margin: 0 auto 12px;
+  padding: 0 6px;
+  font-family: var(--script);
+  font-size: clamp(1.3rem, 5.8vw, 2.7rem);
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.3;
+}
+.banner-text span {
+  color: #7b1830;
+  text-shadow: 0 1px 0 #fff6df, 0 0 12px rgba(226, 178, 80, 0.55);
+  white-space: nowrap;
+  padding: 0 0.1em; /* room for the script swashes */
+}
+/* small gold stars between the words */
+.banner-text i {
+  align-self: center;
+  font-style: normal;
+  font-family: var(--sans);
+  font-size: 0.42em;
+  color: var(--gold);
+  text-shadow: 0 0 8px rgba(226, 178, 80, 0.8);
+}
+html.is-te .banner-text {
+  font-family: 'Suravaram', var(--te-display);
+  font-size: clamp(1.5rem, 6.8vw, 2.8rem);
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+/* Save the Date: each name on its own line, "&" centred between them */
+.std-names span,
+.std-names i {
+  display: block;
+}
+.std-names i {
+  margin: 0.05em 0;
+  font-size: 0.7em;
+  line-height: 1.2;
+}
+
+/* Telugu: heading and the couple's names in Suravaram calligraphy */
+html.is-te .hero-heading {
+  font-family: 'Suravaram', var(--te-display);
+  font-size: clamp(1.6rem, 6.6vw, 2.3rem);
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--wine);
+  text-shadow: 0 1px 0 #fff6df, 0 0 12px rgba(226, 178, 80, 0.45);
+}
+html.is-te .hero-names,
+html.is-te .std-names {
+  font-family: 'Suravaram', var(--te-display);
+  font-weight: 400;
+  font-size: clamp(2.1rem, 8.6vw, 3rem);
+  line-height: 1.45;
+}
+html.is-te .hero-names i,
+html.is-te .std-names i {
+  font-family: var(--script);
+  font-size: 0.75em;
+}
+
+/* "We can't wait to celebrate with you" — centred, between Gifts and Rituals */
+.celebrate {
+  text-align: center;
+}
+.celebrate .closing-lines {
+  display: block;
+  margin: 10px auto 0;
+  max-width: 14em;
+}
+.celebrate .closing-lines span {
+  display: block;
+}
+.celebrate .closing-from {
+  margin: 14px auto 18px;
+}
+.celebrate .closing-lines,
+.celebrate .closing-lines span {
+  white-space: normal;
+  width: auto;
+  max-width: 100%;
+  font-size: clamp(2rem, 8vw, 2.8rem);
+  line-height: 1.25;
+}
+.celebrate .closing-lines {
+  max-width: 8.6em;
+  margin-left: auto;
+  margin-right: auto;
+}
+html.is-te .celebrate .closing-lines,
+html.is-te .celebrate .closing-lines span {
+  font-family: 'Suravaram', var(--te-display);
+  font-weight: 400;
+  font-size: clamp(1.6rem, 6.6vw, 2.2rem);
+  line-height: 1.5;
+}
+html.is-te .celebrate .closing-lines {
+  max-width: 12em;
+}
+
+/* Closing: just "Sarve Jana Sukhino Bhavantu" in script */
+.final-blessing {
+  margin: 34px auto 28px;
+  text-align: center;
+  font-family: var(--script);
+  font-size: clamp(2.2rem, 9vw, 3.2rem);
+  font-weight: 400;
+  line-height: 1.25;
+  color: #7b1830;
+  text-shadow: 0 1px 0 #fff6df, 0 0 14px rgba(226, 178, 80, 0.5);
+}
+html.is-te .final-blessing {
+  font-family: 'Suravaram', var(--te-display);
+  font-size: clamp(2rem, 8.4vw, 2.9rem);
+  line-height: 1.5;
+}
+
+/* ============================================================
+   Flower garlands in the two top corners of the invitation letter
+   (one picture, mirrored on the right so both sides match)
+   ============================================================ */
+.patrika.has-flowers {
+  padding-top: clamp(96px, 27vw, 190px);
+}
+.p-flowers {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  width: 50.5%; /* the two corners meet in the middle */
+  height: auto;
+  pointer-events: none;
+  border-top-left-radius: 14px;
+  -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 72%, transparent 100%);
+}
+.p-flowers.left {
+  left: 0;
+}
+.p-flowers.right {
+  right: 0;
+  transform: scaleX(-1);
+}
+.patrika.has-flowers > :not(.p-flowers) {
+  position: relative;
+  z-index: 2;
+}
+.patrika.has-flowers .p-auspicious {
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: 10px;
+  font-size: clamp(0.78rem, 3.5vw, 1rem);
+  white-space: nowrap;
+}
+
+/* ============================================================
+   Saptapadi: keep the picture inside the gold border
+   ============================================================ */
+.saptapadi {
+  margin: 0 -10px;
+  border-radius: 6px;
+}
+@media (min-width: 700px) {
+  .saptapadi {
+    margin: 0 -34px;
+    padding: 0 34px 56px;
+  }
+  .saptapadi > .sp-hero {
+    margin: 0 -34px 10px;
+  }
+}
+.saptapadi .section-title h2 {
+  font-size: clamp(2.5rem, 9vw, 3.2rem);
+}
+html.is-te .saptapadi .section-title h2 {
+  font-size: 1.6rem;
+}
+
+/* Reception picture: shown whole, in its own portrait shape, inside the gold arch */
+.rx-frame:has(.rx-image) {
+  width: min(100%, 420px);
+}
+.rx-image {
+  aspect-ratio: 864 / 1152;
+  object-fit: cover;
+}
+.rx-image {
+  background: radial-gradient(ellipse 80% 70% at 50% 42%, #fffaf0 0%, #fbeccb 45%, #eccf8f 80%, #d8b066 100%);
+}
+
+/* Reception hall + how to find the entrance */
+.place-hall {
+  margin-top: 2px;
+  font-family: var(--display);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: var(--maroon, #7a1f2b);
+}
+.place-note {
+  max-width: 30em;
+  margin: 10px auto 0;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(176, 137, 64, 0.45);
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.rx-hall {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+/* Bottom menu: clearer, larger labels and icons */
+.bottom-nav a {
+  gap: 4px;
+  color: #fff;
+  font-family: var(--sans);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+html.is-te .bottom-nav a {
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+.bottom-nav svg {
+  width: 24px;
+  height: 24px;
+}
+.bottom-nav {
+  padding-left: 2px;
+  padding-right: 2px;
+}
+.bottom-nav a {
+  font-size: 0.7rem;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+@media (min-width: 700px) {
+  .bottom-nav {
+    min-width: 540px;
+    padding: 9px 22px;
+  }
+  .bottom-nav a {
+    font-size: 0.8rem;
+  }
+}
+
+/* Opening screen: names and "Tap to Open" in the script font */
+.intro-btn {
+  padding: 8px 30px 10px;
+  font-family: var(--script);
+  font-size: 1.7rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  line-height: 1.2;
+}
+.intro-sub {
+  max-width: min(92vw, 640px);
+  padding: 6px 22px 8px;
+  border-radius: 28px;
+  font-family: var(--script);
+  font-style: normal;
+  font-weight: 400;
+  font-size: clamp(1.75rem, 7vw, 2.4rem);
+  line-height: 1.2;
+  text-align: center;
+}
+html.is-te .intro-btn,
+html.is-te .intro-sub {
+  font-family: 'Suravaram', var(--te-display);
+  font-size: clamp(1.3rem, 5.4vw, 1.7rem);
+}
